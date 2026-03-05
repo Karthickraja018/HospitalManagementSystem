@@ -1,0 +1,298 @@
+{
+  "info": {
+    "name": "Axivora HMS API",
+    "_postman_id": "axivora-hms-collection",
+    "description": "Complete Postman collection for the Axivora Hospital Management System API.\n\nBase URL is stored in the {{baseUrl}} collection variable.\nDefault: http://localhost:5140",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5140",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Users",
+      "description": "User registration, creation, role assignment, and deactivation.",
+      "item": [
+        {
+          "name": "Register Patient User",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/users/register", "host": ["{{baseUrl}}"], "path": ["api", "users", "register"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"patient@example.com\",\n  \"password\": \"Patient@123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Create Doctor User (Admin Only)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/users/create-doctor", "host": ["{{baseUrl}}"], "path": ["api", "users", "create-doctor"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"doctor@axivora.com\",\n  \"password\": \"Doctor@123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Users",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/users", "host": ["{{baseUrl}}"], "path": ["api", "users"] }
+          }
+        },
+        {
+          "name": "Get User By ID",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/users/1", "host": ["{{baseUrl}}"], "path": ["api", "users", "1"] }
+          }
+        },
+        {
+          "name": "Assign Role",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/users/assign-role", "host": ["{{baseUrl}}"], "path": ["api", "users", "assign-role"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 2,\n  \"roleId\": 2\n}"
+            }
+          }
+        },
+        {
+          "name": "Deactivate User",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/api/users/2/deactivate", "host": ["{{baseUrl}}"], "path": ["api", "users", "2", "deactivate"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Patients",
+      "description": "Patient profile management. Patients self-register via /api/users/register then create their profile here.",
+      "item": [
+        {
+          "name": "Get All Patients",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/patients", "host": ["{{baseUrl}}"], "path": ["api", "patients"] }
+          }
+        },
+        {
+          "name": "Get Patient By ID",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/patients/1", "host": ["{{baseUrl}}"], "path": ["api", "patients", "1"] }
+          }
+        },
+        {
+          "name": "Create Patient",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/patients", "host": ["{{baseUrl}}"], "path": ["api", "patients"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 2,\n  \"mRN\": \"MRN-0001\",\n  \"fullName\": \"John Doe\",\n  \"dateOfBirth\": \"1990-05-15\",\n  \"gender\": \"Male\",\n  \"phoneNumber\": \"0771234567\",\n  \"bloodGroup\": \"O+\",\n  \"emergencyContact\": \"0779876543\",\n  \"address\": {\n    \"addressLine1\": \"123 Main Street\",\n    \"addressLine2\": \"Apt 4B\",\n    \"city\": \"Colombo\",\n    \"state\": \"Western\",\n    \"postalCode\": \"10100\",\n    \"country\": \"Sri Lanka\"\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "Update Patient",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/patients/1", "host": ["{{baseUrl}}"], "path": ["api", "patients", "1"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"John Doe Updated\",\n  \"gender\": \"Male\",\n  \"phoneNumber\": \"0771234999\",\n  \"bloodGroup\": \"A+\",\n  \"emergencyContact\": \"0779876543\",\n  \"address\": {\n    \"addressLine1\": \"456 New Road\",\n    \"addressLine2\": null,\n    \"city\": \"Kandy\",\n    \"state\": \"Central\",\n    \"postalCode\": \"20000\",\n    \"country\": \"Sri Lanka\"\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Patient (Soft)",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/api/patients/1", "host": ["{{baseUrl}}"], "path": ["api", "patients", "1"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Doctors",
+      "description": "Doctor profile management. Doctor creation is admin-only.",
+      "item": [
+        {
+          "name": "Get All Doctors",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/doctors", "host": ["{{baseUrl}}"], "path": ["api", "doctors"] }
+          }
+        },
+        {
+          "name": "Get Doctor By ID",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/doctors/1", "host": ["{{baseUrl}}"], "path": ["api", "doctors", "1"] }
+          }
+        },
+        {
+          "name": "Create Doctor (Admin Only)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/doctors", "host": ["{{baseUrl}}"], "path": ["api", "doctors"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 3,\n  \"licenseNumber\": \"LIC-DOC-2024-001\",\n  \"fullName\": \"Dr. Sarah Connor\",\n  \"qualification\": \"MBBS, MD (Cardiology)\",\n  \"experienceYears\": 10,\n  \"address\": {\n    \"addressLine1\": \"78 Hospital Road\",\n    \"addressLine2\": null,\n    \"city\": \"Colombo\",\n    \"state\": \"Western\",\n    \"postalCode\": \"10200\",\n    \"country\": \"Sri Lanka\"\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "Update Doctor",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/doctors/1", "host": ["{{baseUrl}}"], "path": ["api", "doctors", "1"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Dr. Sarah Connor\",\n  \"qualification\": \"MBBS, MD, FRCP\",\n  \"experienceYears\": 12,\n  \"address\": {\n    \"addressLine1\": \"100 Medical Centre\",\n    \"addressLine2\": \"Floor 3\",\n    \"city\": \"Colombo\",\n    \"state\": \"Western\",\n    \"postalCode\": \"10300\",\n    \"country\": \"Sri Lanka\"\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Doctor (Soft)",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/api/doctors/1", "host": ["{{baseUrl}}"], "path": ["api", "doctors", "1"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Appointments",
+      "description": "Booking, updating, retrieving and cancelling appointments.\n\nStatusId reference (seed values):\n  1 = Scheduled\n  2 = Checked-In\n  3 = Completed\n  4 = Cancelled",
+      "item": [
+        {
+          "name": "Get All Appointments",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/appointments", "host": ["{{baseUrl}}"], "path": ["api", "appointments"] }
+          }
+        },
+        {
+          "name": "Get Appointment By ID",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/appointments/1", "host": ["{{baseUrl}}"], "path": ["api", "appointments", "1"] }
+          }
+        },
+        {
+          "name": "Get Appointments By Patient",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/appointments/patient/1", "host": ["{{baseUrl}}"], "path": ["api", "appointments", "patient", "1"] }
+          }
+        },
+        {
+          "name": "Get Appointments By Doctor",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/appointments/doctor/1", "host": ["{{baseUrl}}"], "path": ["api", "appointments", "doctor", "1"] }
+          }
+        },
+        {
+          "name": "Create Appointment",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/appointments", "host": ["{{baseUrl}}"], "path": ["api", "appointments"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patientId\": 1,\n  \"doctorId\": 1,\n  \"statusId\": 1,\n  \"appointmentStart\": \"2025-08-01T09:00:00\",\n  \"appointmentEnd\": \"2025-08-01T09:30:00\",\n  \"reason\": \"Routine check-up\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Update Appointment",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/appointments/1", "host": ["{{baseUrl}}"], "path": ["api", "appointments", "1"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"statusId\": 2,\n  \"appointmentStart\": \"2025-08-01T10:00:00\",\n  \"appointmentEnd\": \"2025-08-01T10:30:00\",\n  \"reason\": \"Rescheduled check-up\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Cancel Appointment",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/api/appointments/1", "host": ["{{baseUrl}}"], "path": ["api", "appointments", "1"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Consultations",
+      "description": "Clinical consultation records linked to appointments.",
+      "item": [
+        {
+          "name": "Get Consultation By ID",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/consultations/1", "host": ["{{baseUrl}}"], "path": ["api", "consultations", "1"] }
+          }
+        },
+        {
+          "name": "Get Consultation By Appointment",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/consultations/appointment/1", "host": ["{{baseUrl}}"], "path": ["api", "consultations", "appointment", "1"] }
+          }
+        },
+        {
+          "name": "Get Consultations By Patient",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/consultations/patient/1", "host": ["{{baseUrl}}"], "path": ["api", "consultations", "patient", "1"] }
+          }
+        },
+        {
+          "name": "Create Consultation",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/consultations", "host": ["{{baseUrl}}"], "path": ["api", "consultations"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"appointmentId\": 1,\n  \"iCDId\": null,\n  \"chiefComplaint\": \"Patient complains of persistent headache and fatigue.\",\n  \"examination\": \"BP: 130/85 mmHg, HR: 78 BPM, Temp: 37.2°C. No acute distress.\",\n  \"diagnosisNotes\": \"Tension-type headache likely due to stress.\",\n  \"treatmentPlan\": \"Prescribed analgesics, rest, and hydration. Follow-up in 2 weeks.\",\n  \"notes\": \"Patient advised to reduce screen time and increase physical activity.\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Update Consultation",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/consultations/1", "host": ["{{baseUrl}}"], "path": ["api", "consultations", "1"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"iCDId\": null,\n  \"chiefComplaint\": \"Persistent headache, fatigue and mild fever.\",\n  \"examination\": \"BP: 125/82 mmHg, HR: 80 BPM, Temp: 37.8°C.\",\n  \"diagnosisNotes\": \"Viral upper respiratory tract infection.\",\n  \"treatmentPlan\": \"Prescribed paracetamol and rest. Follow-up in 1 week.\",\n  \"notes\": \"Lab tests ordered for CBC and CRP.\"\n}"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
